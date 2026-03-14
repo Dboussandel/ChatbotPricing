@@ -1,8 +1,6 @@
 import * as readline from 'readline';
 import axios from 'axios';
-import { Message } from '@mini-chat/shared';
-
-const API_BASE_URL = process.env.API_URL || 'http://localhost:3001/api';
+import { Message, config } from '@mini-chat/shared';
 
 class ChatServer {
   private rl: readline.Interface;
@@ -98,12 +96,9 @@ class ChatServer {
   }
 
   private async handleSendMessage(args: { message: string }) {
-    console.error(`Sending message: ${args.message}`);
-    const response = await axios.post(`${API_BASE_URL}/chat/send`, {
+    const response = await axios.post(`${config.apiBaseUrl}/chat/send`, {
       message: args.message,
     });
-
-    console.error(`Received response: ${response.data.message.text}`);
     return {
       content: [
         {
@@ -115,14 +110,10 @@ class ChatServer {
   }
 
   private async handleGetHistory() {
-    console.error('Fetching chat history');
-    const response = await axios.get<{ messages: Message[] }>(`${API_BASE_URL}/chat/history`);
-
+    const response = await axios.get<{ messages: Message[] }>(`${config.apiBaseUrl}/chat/history`);
     const history = response.data.messages
       .map((msg: Message) => `${msg.isUser ? 'User' : 'Bot'}: ${msg.text}`)
       .join('\n');
-
-    console.error(`Retrieved ${response.data.messages.length} messages`);
     return {
       content: [
         {

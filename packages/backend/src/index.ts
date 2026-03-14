@@ -1,28 +1,47 @@
-import express from 'express';
+import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import { container } from './container';
 import { createChatRouter } from './routes';
+import { config } from '@mini-chat/shared';
 
 const app = express();
-const PORT = process.env.PORT || 3002;
+const rateLimits = new Map<string, { count: number; last: number }>();
+const RATE_WINDOW_MS = 60 * 1000;
+const RATE_MAX = 60;
 
-// Middleware
-app.use(helmet());
-app.use(cors());
+function rateLimiter(req: Request, res: Response, next: NextFunction) {
+  const ip = req.ip || (req.headers['x-forwarded-for'] as string) || 'unknown';
+  const now = Date.now();
+  const state = rateLimits.get(ip) || { count: 0, last: now };
+  if (now - state.last > RATE_WINDOW_MS) {
+    state.count = 1;
+    state.last = now;
+  } else {
+    state.count += 1;
+  }
+  rateLimits.set(ip, state);
+  if (state.count > RATE_MAX) {
+    res.status(429).json({ error: 'Too many requests' });
+    return;
+  }
+  next();
+}
+
+app.use(helmet({ contentSecurityPolicy: false }));
+app.use(cors({ origin: config.allowedOrigins }));
 app.use(morgan('combined'));
-app.use(express.json());
+app.use(express.json({ limit: config.maxRequestSize }));
+app.use(rateLimiter);
 
-// Routes
 const chatController = container.resolve('chatController');
 app.use('/api/chat', createChatRouter(chatController));
 
-// Health check
 app.get('/health', (req, res) => {
   res.json({ status: 'OK' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+app.listen(config.port, () => {
+  console.log(`Server running on port ${config.port}`);
 });

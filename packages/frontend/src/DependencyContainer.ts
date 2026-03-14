@@ -1,15 +1,18 @@
 import axios from 'axios';
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3002/api';
+import { config } from '@mini-chat/shared';
 
 class HttpClient {
   async post(url: string, data: any) {
-    const response = await axios.post(`${API_BASE_URL}${url}`, data);
+    const response = await axios.post(`${config.apiBaseUrl}${url}`, data, {
+      timeout: config.requestTimeout,
+    });
     return response.data;
   }
 
   async get(url: string) {
-    const response = await axios.get(`${API_BASE_URL}${url}`);
+    const response = await axios.get(`${config.apiBaseUrl}${url}`, {
+      timeout: config.requestTimeout,
+    });
     return response.data;
   }
 }
