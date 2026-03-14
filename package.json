@@ -1,0 +1,17 @@
+{
+  "name": "mini-chat-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "build": "npm run build --workspaces",
+    "dev": "concurrently \"npm run dev --workspace=@mini-chat/backend\" \"npm run start --workspace=@mini-chat/frontend\" \"npm run dev --workspace=@mini-chat/mcp-server\"",
+    "test": "npm run test --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

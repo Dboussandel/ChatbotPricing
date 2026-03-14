@@ -1,0 +1,139 @@
+# Node
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tgz
+
+# Environment files (secrets, ports, urls)
+.env
+.env.*.local
+.env.local
+.env.production
+.env.development
+.env.test
+.env.*
+.env.backup
+.env.bak
+*.env
+.envrc
+
+# Build outputs
+dist/
+build/
+out/
+**/dist/
+**/build/
+**/out/
+. next/
+.next/
+.parcel-cache/
+.cache/
+
+# TypeScript
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+lib/
+lib-*/
+*.d.ts
+*.js
+*.js.map
+*.cjs
+*.mjs
+
+# Compiled output & maps
+*.map
+**/*.map
+
+# Coverage & testing
+coverage/
+coverage-final.json
+.nyc_output/
+jest-cache/
+**/.cache/jest/
+.vitest/
+
+# Logs
+logs/
+*.log
+pids/
+*.pid
+*.pid.lock
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs/editors
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+*.code-workspace
+
+# Editor temp files
+*~
+*.swp
+*.swo
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Prisma and database
+prisma/dev.db
+**/dev.db
+node_modules/.prisma/
+.prisma/client/query_engine-* 
+.prisma/client/*.node
+.prisma/client/*.node.tmp*
+.prisma/client/*.dll
+
+# Monorepo / workspace artifacts
+packages/*/node_modules/
+packages/*/dist/
+packages/*/build/
+
+# Logs & debug
+*.local.log
+*.log.*
+
+# Secret files
+secrets.json
+secret-*.key
+*.pem
+*.p12
+*.jks
+
+# Containers and OS images
+docker-compose.override.yml
+.env.docker
+
+# Misc
+coverage/
+.cache/
+serverless/.serverless
+
+# Yarn PnP
+.pnp.cjs
+.pnp.loader.mjs
+
+# Lockfiles (if you prefer to ignore - otherwise keep them)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Windows image file cache
+Thumbs.db
+
+# JetBrains
+.idea/
+
+# VS Code extensions recommendations file (optional to ignore)
+.vscode/extensions.json
