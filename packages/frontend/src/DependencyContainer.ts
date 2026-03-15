@@ -3,17 +3,46 @@ import { config } from '@mini-chat/shared';
 
 class HttpClient {
   async post(url: string, data: any) {
-    const response = await axios.post(`${config.apiBaseUrl}${url}`, data, {
-      timeout: config.requestTimeout,
-    });
-    return response.data;
+    try {
+      const fullUrl = `${config.apiBaseUrl}${url}`;
+      console.log(`[POST] URL: ${fullUrl}`, { data, timeout: config.requestTimeout });
+      const response = await axios.post(fullUrl, data, {
+        timeout: config.requestTimeout,
+      });
+      console.log(`[POST] Success:`, response.status);
+      return response.data;
+    } catch (error: any) {
+      const errorMsg = this.formatError(error, 'POST');
+      console.error(`[POST] Error:`, errorMsg);
+      throw new Error(errorMsg);
+    }
   }
 
   async get(url: string) {
-    const response = await axios.get(`${config.apiBaseUrl}${url}`, {
-      timeout: config.requestTimeout,
-    });
-    return response.data;
+    try {
+      const fullUrl = `${config.apiBaseUrl}${url}`;
+      console.log(`[GET] URL: ${fullUrl}`, { timeout: config.requestTimeout });
+      const response = await axios.get(fullUrl, {
+        timeout: config.requestTimeout,
+      });
+      console.log(`[GET] Success:`, response.status);
+      return response.data;
+    } catch (error: any) {
+      const errorMsg = this.formatError(error, 'GET');
+      console.error(`[GET] Error:`, errorMsg);
+      throw new Error(errorMsg);
+    }
+  }
+
+  private formatError(error: any, method: string): string {
+    if (error.response) {
+      return `${method} failed: ${error.response.status} ${error.response.statusText}`;
+    } else if (error.request) {
+      return `${method} failed: No response from server at ${error.config?.url}. Backend may be down.`;
+    } else if (error.message) {
+      return `${method} error: ${error.message}`;
+    }
+    return `${method} failed: Unknown error`;
   }
 }
 
