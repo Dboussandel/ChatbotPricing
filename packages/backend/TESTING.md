@@ -5,6 +5,7 @@ This directory contains comprehensive unit tests for the Mini Chat backend using
 ## 📋 Test Coverage
 
 ### Use Cases
+
 - **ProcessMessageUseCase** (`src/use-cases/ProcessMessageUseCase.test.ts`)
   - Matches keywords correctly
   - Returns bot responses for matching keywords
@@ -18,6 +19,7 @@ This directory contains comprehensive unit tests for the Mini Chat backend using
   - Handles database errors
 
 ### Controllers
+
 - **ChatController** (`src/controllers/ChatController.test.ts`)
   - Sends valid messages and gets bot responses
   - Rejects empty/whitespace messages
@@ -27,6 +29,7 @@ This directory contains comprehensive unit tests for the Mini Chat backend using
   - HTTP status codes (200, 400, 500)
 
 ### Repositories
+
 - **MessageRepository** (`src/infrastructure/repositories/MessageRepository.test.ts`)
   - Saves user messages
   - Saves bot messages
@@ -44,26 +47,31 @@ This directory contains comprehensive unit tests for the Mini Chat backend using
 ## 🚀 Running Tests
 
 ### Run all tests
+
 ```bash
 npm test
 ```
 
 ### Run tests in watch mode (auto-rerun on file changes)
+
 ```bash
 npm test -- --watch
 ```
 
 ### Run tests with coverage report
+
 ```bash
 npm test -- --coverage
 ```
 
 ### Run specific test file
+
 ```bash
 npm test -- ProcessMessageUseCase.test.ts
 ```
 
 ### Run tests matching a pattern
+
 ```bash
 npm test -- --testNamePattern="should save user message"
 ```
@@ -72,7 +80,7 @@ npm test -- --testNamePattern="should save user message"
 
 - **Total Tests**: 20+
 - **Test Categories**: 5 (Use Cases, Controllers, Repositories)
-- **Coverage Areas**: 
+- **Coverage Areas**:
   - Happy path (valid inputs)
   - Edge cases (empty, whitespace)
   - Error handling (database errors, validation)
@@ -134,16 +142,19 @@ describe('ComponentName', () => {
 ## 🐛 Debugging Tests
 
 ### Run a single test
+
 ```bash
 npm test -- --testNamePattern="specific test name"
 ```
 
 ### Enable debug output
+
 ```bash
 npm test -- --verbose
 ```
 
 ### Run with node debugger
+
 ```bash
 node --inspect-brk node_modules/.bin/jest --runInBand
 ```
