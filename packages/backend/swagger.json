@@ -1,0 +1,286 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Mini Chat API",
+    "description": "A simple chat API with keyword-based responses powered by Clean Architecture",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Mini Chat Team"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Development server"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["Health"],
+        "summary": "Health check",
+        "description": "Returns the health status of the API server",
+        "operationId": "healthCheck",
+        "responses": {
+          "200": {
+            "description": "Server is healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "OK"
+                    },
+                    "port": {
+                      "type": "number",
+                      "example": 3000
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api": {
+      "get": {
+        "tags": ["Info"],
+        "summary": "API information",
+        "description": "Returns basic information about the API",
+        "operationId": "apiInfo",
+        "responses": {
+          "200": {
+            "description": "API information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Mini Chat API is running"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat/send": {
+      "post": {
+        "tags": ["Chat"],
+        "summary": "Send a message",
+        "description": "Send a user message to the chatbot and receive a keyword-based response. The bot analyzes the message for specific keywords and returns appropriate responses.",
+        "operationId": "sendMessage",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["message"],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "description": "The user's message to send to the chatbot",
+                    "example": "What is your name?"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Message processed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Unique message identifier",
+                          "format": "uuid"
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "The chatbot's response",
+                          "example": "I'm a helpful chatbot!"
+                        },
+                        "isUser": {
+                          "type": "boolean",
+                          "description": "Indicates if message is from user (false for bot)",
+                          "example": false
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "description": "When the message was created",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid message - message is empty or invalid format",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Invalid message"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests - rate limit exceeded (60 requests per minute per IP)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Too many requests"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error - internal processing failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Internal server error: database connection failed"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat/history": {
+      "get": {
+        "tags": ["Chat"],
+        "summary": "Get chat history",
+        "description": "Retrieve the complete conversation history. Returns all user and bot messages ordered by timestamp.",
+        "operationId": "getHistory",
+        "responses": {
+          "200": {
+            "description": "Chat history retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "messages": {
+                      "type": "array",
+                      "description": "Array of messages in chronological order",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Unique message identifier",
+                            "format": "uuid"
+                          },
+                          "text": {
+                            "type": "string",
+                            "description": "Message content",
+                            "example": "What is your name?"
+                          },
+                          "isUser": {
+                            "type": "boolean",
+                            "description": "True if message is from user, false if from bot",
+                            "example": true
+                          },
+                          "timestamp": {
+                            "type": "string",
+                            "description": "When the message was created",
+                            "format": "date-time",
+                            "example": "2026-03-15T10:30:00Z"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests - rate limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Too many requests"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error - failed to retrieve history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Internal server error: database connection failed"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Health",
+      "description": "Server health and status endpoints"
+    },
+    {
+      "name": "Info",
+      "description": "API information endpoints"
+    },
+    {
+      "name": "Chat",
+      "description": "Chat interaction endpoints - send messages and retrieve history"
+    }
+  ]
+}
