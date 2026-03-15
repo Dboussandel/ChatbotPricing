@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Chat Fullstack - Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .presentation {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .slide {
+            display: none;
+            padding: 60px 40px;
+            min-height: 600px;
+            background: white;
+            animation: fadeIn 0.5s;
+        }
+        
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .slide-title {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+        
+        .slide-subtitle {
+            font-size: 24px;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .slide-content {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.8;
+        }
+        
+        .slide-number {
+            position: absolute;
+            bottom: 20px;
+            right: 40px;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #f5f5f5;
+            border-top: 1px solid #ddd;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #764ba2;
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .slide-counter {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .tip-box {
+            background: #e3f2fd;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .step {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .command {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .emoji {
+            font-size: 32px;
+            margin-right: 10px;
+        }
+        
+        .tech-stack {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .tech-item {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .success {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .error {
+            color: #f44336;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- SLIDE 1: Title -->
+        <div class="slide active">
+            <div style="text-align: center;">
+                <div style="font-size: 64px; margin-bottom: 20px;">🤖</div>
+                <h1 class="slide-title">Mini Chat Fullstack</h1>
+                <p class="slide-subtitle">A Complete Keyword-Based Chatbot Application</p>
+                <div style="margin-top: 40px; color: #999;">
+                    <p>TypeScript • Node.js • React • SQLite</p>
+                    <p style="margin-top: 10px;">Clean Architecture • SOLID Principles</p>
+                </div>
+            </div>
+            <div class="slide-number">Slide 1</div>
+        </div>
+
+        <!-- SLIDE 2: Project Overview -->
+        <div class="slide">
+            <h1 class="slide-title">📋 What We Built</h1>
+            <div class="slide-content">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <strong>Fullstack Chat Application</strong> - Send messages and get keyword-based responses
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <strong>Database Persistence</strong> - All messages saved with SQLite
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <strong>Clean Architecture</strong> - Organized layers: Controllers, Use Cases, Repositories
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <strong>Professional Code</strong> - SOLID principles, TypeScript types, error handling
+                </div>
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <strong>MCP Server</strong> - AI integration via JSON-RPC protocol
+                </div>
+            </div>
+            <div class="slide-number">Slide 2</div>
+        </div>
+
+        <!-- SLIDE 3: Technology Stack -->
+        <div class="slide">
+            <h1 class="slide-title">🛠️ Technology Stack</h1>
+            <div class="slide-content">
+                <table>
+                    <tr>
+                        <th>Layer</th>
+                        <th>Technology</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td>Frontend</td>
+                        <td>React 18 + Chakra UI</td>
+                        <td>User Interface</td>
+                    </tr>
+                    <tr>
+                        <td>Backend</td>
+                        <td>Node.js + Express</td>
+                        <td>API Server</td>
+                    </tr>
+                    <tr>
+                        <td>Database</td>
+                        <td>SQLite + Prisma</td>
+                        <td>Data Storage</td>
+                    </tr>
+                    <tr>
+                        <td>Language</td>
+                        <td>TypeScript</td>
+                        <td>Type Safety</td>
+                    </tr>
+                    <tr>
+                        <td>Config</td>
+                        <td>Centralized TS Module</td>
+                        <td>Single Source of Truth</td>
+                    </tr>
+                    <tr>
+                        <td>AI Integration</td>
+                        <td>MCP Server</td>
+                        <td>Protocol Support</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="slide-number">Slide 3</div>
+        </div>
+
+        <!-- SLIDE 4: Setup - Step 1 -->
+        <div class="slide">
+            <h1 class="slide-title">⚙️ Setup - Part 1</h1>
+            <div class="slide-content">
+                <p style="font-size: 18px; margin-bottom: 15px;"><strong>Step 1: Install Dependencies</strong></p>
+                <p style="color: #666; margin-bottom: 15px;">Run this command in the project root:</p>
+                <div class="command">npm run install:all</div>
+                <div class="tip-box">
+                    <strong>⏱️ Takes: 2-3 minutes</strong><br>
+                    Installs all packages: backend, frontend, MCP server, shared
+                </div>
+                <p style="margin-top: 20px; color: #4caf50;">✅ You'll see: "added X packages"</p>
+            </div>
+            <div class="slide-number">Slide 4</div>
+        </div>
+
+        <!-- SLIDE 5: Setup - Step 2 -->
+        <div class="slide">
+            <h1 class="slide-title">🗄️ Setup - Part 2</h1>
+            <div class="slide-content">
+                <p style="font-size: 18px; margin-bottom: 15px;"><strong>Step 2: Setup Database</strong></p>
+                <div class="command">cd packages/backend
+npm run db:migrate
+npm run db:generate
+npm run db:seed</div>
+                <div class="tip-box">
+                    <strong>What happens:</strong><br>
+                    • Creates SQLite database<br>
+                    • Generates Prisma Client<br>
+                    • Seeds 4 keyword-response pairs
+                </div>
+                <p style="margin-top: 20px; color: #4caf50;">✅ You'll see: "Seeded keyword responses"</p>
+            </div>
+            <div class="slide-number">Slide 5</div>
+        </div>
+
+        <!-- SLIDE 6: Setup - Step 3 -->
+        <div class="slide">
+            <h1 class="slide-title">🚀 Setup - Part 3</h1>
+            <div class="slide-content">
+                <p style="font-size: 18px; margin-bottom: 15px;"><strong>Step 3: Build & Run</strong></p>
+                <div class="command">cd ../..
+npm run build
+npm run dev</div>
+                <div class="tip-box">
+                    <strong>Expected output in terminal:</strong><br>
+                    [0] Server running on port 3002 ✓<br>
+                    [1] Frontend on http://localhost:3000 ✓<br>
+                    [2] MCP server running on stdio ✓
+                </div>
+                <p style="margin-top: 20px; color: #4caf50;">✅ Open browser: http://localhost:3000</p>
+            </div>
+            <div class="slide-number">Slide 6</div>
+        </div>
+
+        <!-- SLIDE 7: Chat Interface -->
+        <div class="slide">
+            <h1 class="slide-title">💬 Chat Interface</h1>
+            <div class="slide-content">
+                <p style="color: #666; margin-bottom: 15px;">When you open http://localhost:3000 you'll see:</p>
+                <div style="background: #f5f5f5; padding: 20px; border-radius: 5px; margin: 15px 0;">
+                    <p style="margin-bottom: 10px;"><span style="font-size: 20px;">📱</span> <strong>Message History Area</strong></p>
+                    <p style="margin-left: 30px; color: #666; font-size: 14px;">Displays all messages (user & bot)</p>
+                    
+                    <p style="margin-top: 20px; margin-bottom: 10px;"><span style="font-size: 20px;">⌨️</span> <strong>Input Field</strong></p>
+                    <p style="margin-left: 30px; color: #666; font-size: 14px;">Type your message here</p>
+                    
+                    <p style="margin-top: 20px; margin-bottom: 10px;"><span style="font-size: 20px;">🔘</span> <strong>Send Button</strong></p>
+                    <p style="margin-left: 30px; color: #666; font-size: 14px;">Click to send or press Enter</p>
+                </div>
+            </div>
+            <div class="slide-number">Slide 7</div>
+        </div>
+
+        <!-- SLIDE 8: Testing - Keyword Matching -->
+        <div class="slide">
+            <h1 class="slide-title">🧪 Test 1: Keyword Matching</h1>
+            <div class="slide-content">
+                <p style="font-size: 18px; margin-bottom: 15px;"><strong>Send: "hello"</strong></p>
+                <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                    <p><span style="color: #667eea; font-weight: bold;">You:</span> hello</p>
+                    <p style="margin-top: 10px;"><span style="color: #666; font-weight: bold;">Bot:</span> Hello! How can I assist you today?</p>
+                </div>
+                
+                <p style="font-size: 18px; margin-top: 20px; margin-bottom: 15px;"><strong>Send: "pricing"</strong></p>
+                <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                    <p><span style="color: #667eea; font-weight: bold;">You:</span> pricing</p>
+                    <p style="margin-top: 10px;"><span style="color: #666; font-weight: bold;">Bot:</span> Our pricing starts at $9.99/month</p>
+                </div>
+                <p style="color: #4caf50; margin-top: 15px;">✅ Keywords detected! Bot responds correctly.</p>
+            </div>
+            <div class="slide-number">Slide 8</div>
+        </div>
+
+        <!-- SLIDE 9: Testing - More Keywords -->
+        <div class="slide">
+            <h1 class="slide-title">🧪 Test 2: More Keywords</h1>
+            <div class="slide-content">
+                <table style="font-size: 14px;">
+                    <tr>
+                        <th>User Input</th>
+                        <th>Bot Response</th>
+                    </tr>
+                    <tr>
+                        <td>features</td>
+                        <td>We offer various features...</td>
+                    </tr>
+                    <tr>
+                        <td>help</td>
+                        <td>I'm here to help. What can I do for you?</td>
+                    </tr>
+                    <tr>
+                        <td>hi there</td>
+                        <td>Hello! How can I assist you today?</td>
+                    </tr>
+                    <tr>
+                        <td>support needed</td>
+                        <td>I'm here to help. What can I do for you?</td>
+                    </tr>
+                    <tr>
+                        <td>xyz (unknown)</td>
+                        <td>I'm sorry, I don't understand that...</td>
+                    </tr>
+                </table>
+                <p style="margin-top: 20px; color: #4caf50;">✅ All keyword matching works! Fallback for unknown inputs.</p>
+            </div>
+            <div class="slide-number">Slide 9</div>
+        </div>
+
+        <!-- SLIDE 10: Database Verification -->
+        <div class="slide">
+            <h1 class="slide-title">💾 Verify Database</h1>
+            <div class="slide-content">
+                <p style="font-size: 18px; margin-bottom: 15px;"><strong>Method 1: Prisma Studio (Easiest)</strong></p>
+                <div class="command">cd packages/backend
+npx prisma studio</div>
+                <p style="color: #666; margin: 10px 0;">Opens browser at http://localhost:5555</p>
+                
+                <p style="font-size: 18px; margin-top: 20px; margin-bottom: 15px;"><strong>You'll see:</strong></p>
+                <div style="background: #f9f9f9; padding: 15px; border-radius: 5px;">
+                    <p>✅ Message table - All your chat messages</p>
+                    <p>✅ KeywordResponse table - 4 predefined responses</p>
+                    <p>✅ Real-time data - Updates as you chat</p>
+                </div>
+            </div>
+            <div class="slide-number">Slide 10</div>
+        </div>
+
+        <!-- SLIDE 11: Architecture -->
+        <div class="slide">
+            <h1 class="slide-title">🏗️ Clean Architecture</h1>
+            <div class="slide-content">
+                <p style="color: #666; margin-bottom: 15px;">Project organized in layers for maintainability:</p>
+                
+                <div style="background: #fff3e0; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                    <p><strong>Backend Layers:</strong></p>
+                    <p style="margin-left: 20px; margin-top: 10px;">Controllers → Use Cases → Repositories → Database</p>
+                </div>
+                
+                <div style="background: #f3e5f5; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                    <p><strong>Frontend Layers:</strong></p>
+                    <p style="margin-left: 20px; margin-top: 10px;">Components → Hooks → Use Cases → API</p>
+                </div>
+                
+                <div style="background: #e8f5e9; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                    <p><strong>Benefits:</strong></p>
+                    <p style="margin-left: 20px; margin-top: 10px;">✅ Easy to test • ✅ Easy to modify • ✅ Easy to scale</p>
+                </div>
+            </div>
+            <div class="slide-number">Slide 11</div>
+        </div>
+
+        <!-- SLIDE 12: SOLID Principles -->
+        <div class="slide">
+            <h1 class="slide-title">⚡ SOLID Principles</h1>
+            <div class="slide-content" style="font-size: 15px;">
+                <div class="step" style="margin-bottom: 12px;">
+                    <span class="step-number">S</span>
+                    <strong>Single Responsibility</strong> - Each class does one thing
+                </div>
+                <div class="step" style="margin-bottom: 12px;">
+                    <span class="step-number">O</span>
+                    <strong>Open/Closed</strong> - Open for extension, closed for modification
+                </div>
+                <div class="step" style="margin-bottom: 12px;">
+                    <span class="step-number">L</span>
+                    <strong>Liskov Substitution</strong> - Interfaces ensure consistency
+                </div>
+                <div class="step" style="margin-bottom: 12px;">
+                    <span class="step-number">I</span>
+                    <strong>Interface Segregation</strong> - Specific interfaces, not monolithic
+                </div>
+                <div class="step">
+                    <span class="step-number">D</span>
+                    <strong>Dependency Inversion</strong> - Depend on abstractions, not implementations
+                </div>
+                <p style="margin-top: 20px; color: #667eea;">Result: Maintainable, testable, professional code</p>
+            </div>
+            <div class="slide-number">Slide 12</div>
+        </div>
+
+        <!-- SLIDE 13: Key Features -->
+        <div class="slide">
+            <h1 class="slide-title">✨ Key Features</h1>
+            <div class="slide-content">
+                <table>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>🔑 Keyword Detection</td>
+                        <td>Matches user input against predefined keywords</td>
+                    </tr>
+                    <tr>
+                        <td>💾 Message Persistence</td>
+                        <td>All messages stored in SQLite database</td>
+                    </tr>
+                    <tr>
+                        <td>⚙️ Centralized Config</td>
+                        <td>One place to manage all settings</td>
+                    </tr>
+                    <tr>
+                        <td>🔒 CORS Enabled</td>
+                        <td>Frontend-backend communication secured</td>
+                    </tr>
+                    <tr>
+                        <td>📊 Error Handling</td>
+                        <td>Graceful error messages & validation</td>
+                    </tr>
+                    <tr>
+                        <td>⏱️ Timestamps</td>
+                        <td>Every message has date/time stamp</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="slide-number">Slide 13</div>
+        </div>
+
+        <!-- SLIDE 14: Troubleshooting -->
+        <div class="slide">
+            <h1 class="slide-title">🔧 Troubleshooting</h1>
+            <div class="slide-content" style="font-size: 14px;">
+                <div class="step" style="margin-bottom: 15px;">
+                    <strong>❌ Port 3000/3002 already in use</strong><br>
+                    <span style="margin-left: 20px; display: block; margin-top: 8px;">taskkill /F /IM node.exe</span>
+                </div>
+                
+                <div class="step" style="margin-bottom: 15px;">
+                    <strong>❌ Database migration fails</strong><br>
+                    <span style="margin-left: 20px; display: block; margin-top: 8px;">rm prisma/dev.db && npm run db:migrate</span>
+                </div>
+                
+                <div class="step">
+                    <strong>❌ Cannot connect to API</strong><br>
+                    <span style="margin-left: 20px; display: block; margin-top: 8px;">Check DevTools (F12) → Console tab</span>
+                </div>
+                
+                <p style="margin-top: 20px; color: #667eea;">💡 Pro Tip: Check terminal logs for detailed error messages</p>
+            </div>
+            <div class="slide-number">Slide 14</div>
+        </div>
+
+        <!-- SLIDE 15: Summary -->
+        <div class="slide">
+            <div style="text-align: center;">
+                <h1 class="slide-title" style="margin-bottom: 40px;">✅ You're All Set!</h1>
+                <div style="font-size: 18px; line-height: 2; color: #555;">
+                    <p>✅ All core requirements met</p>
+                    <p>✅ All bonus features included</p>
+                    <p>✅ Professional code quality</p>
+                    <p>✅ Ready for production</p>
+                    <p style="margin-top: 40px; color: #667eea; font-weight: bold;">Time to impress in interviews! 🚀</p>
+                </div>
+            </div>
+            <div class="slide-number">Slide 15</div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button onclick="previousSlide()" id="prevBtn">← Previous</button>
+            <span class="slide-counter"><span id="current">1</span> / <span id="total">15</span></span>
+            <button onclick="nextSlide()" id="nextBtn">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = document.querySelectorAll('.slide').length;
+        document.getElementById('total').textContent = totalSlides;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('current').textContent = currentSlide;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        // Initialize
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>

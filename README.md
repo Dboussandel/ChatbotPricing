@@ -21,6 +21,40 @@ This project follows Clean Architecture principles with the following structure:
 - Clean code with SOLID principles
 - Comprehensive tests
 
+## 📊 Presentation & Documentation
+
+Access the interactive presentation to see the project walkthrough:
+
+### **Presentation HTML**
+
+Open the presentation directly in your browser:
+
+- **File Path**: [PRESENTATION.html](PRESENTATION.html)
+- **Direct URL**: `file:///C:\Users\d.boussandel\c4-sf-2026-03-12-mini-chat-dhia\PRESENTATION.html`
+- **Or simply double-click** `PRESENTATION.html` in the project root
+
+**15 Interactive Slides covering:**
+
+- Project overview & architecture
+- Technology stack (React, Node.js, TypeScript, SQLite)
+- Step-by-step setup instructions
+- Chat interface walkthrough
+- Testing scenarios & examples
+- Database verification guide
+- Clean Architecture & SOLID principles
+- Troubleshooting tips
+
+**Navigation:**
+
+- Use **← Previous / Next →** buttons
+- Or press **Arrow keys** on keyboard
+
+### **Demo Guide**
+
+For a detailed step-by-step walkthrough with expected outputs:
+
+- See [PROJECT_DEMO_GUIDE.md](PROJECT_DEMO_GUIDE.md)
+
 ## Setup
 
 1. Install dependencies:
@@ -49,7 +83,7 @@ This project follows Clean Architecture principles with the following structure:
    npm run dev
    ```
 
-The backend will run on http://localhost:3001, frontend on http://localhost:3000.
+The backend will run on http://localhost:3002, frontend on http://localhost:3000.
 
 ## API Endpoints
 
